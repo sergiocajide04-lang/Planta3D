@@ -1,0 +1,44 @@
+{
+ "armchair": {
+  "d": 0.987,
+  "h": 1.023,
+  "source": "Poly Haven \u00b7 modern_arm_chair_01 (CC0)",
+  "w": 0.82,
+  "z0": 0
+ },
+ "basket": {
+  "d": 0.295,
+  "h": 0.117,
+  "source": "Poly Haven \u00b7 wicker_basket_01 (CC0)",
+  "w": 0.383,
+  "z0": 0
+ },
+ "plant_aloe": {
+  "d": 0.185,
+  "h": 0.267,
+  "source": "Poly Haven \u00b7 potted_plant_04 (CC0)",
+  "w": 0.168,
+  "z0": 0
+ },
+ "plant_ficus": {
+  "d": 0.54,
+  "h": 1.15,
+  "source": "Poly Haven \u00b7 potted_plant_01 (CC0)",
+  "w": 0.5,
+  "z0": 0
+ },
+ "plant_monstera": {
+  "d": 0.586,
+  "h": 0.75,
+  "source": "Poly Haven \u00b7 potted_plant_02 (CC0)",
+  "w": 0.625,
+  "z0": 0
+ },
+ "vase": {
+  "d": 0.204,
+  "h": 0.4,
+  "source": "Poly Haven \u00b7 ceramic_vase_01 (CC0)",
+  "w": 0.204,
+  "z0": 0
+ }
+}

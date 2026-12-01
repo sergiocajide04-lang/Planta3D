@@ -1,0 +1,25 @@
+# Dependencias y compilación
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Material de referencia PRIVADO (planos, catastro, fotos, diagnóstico con datos de la parcela)
+# Se conserva en local; no se publica en GitHub.
+reference/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+.env
+.env.*
+
+# Exportaciones intermedias de Blender (las optimizadas van a public/models)
+blender/out/
+*.blend1
+blender/cache/
+blender/sky-src/
