@@ -69,7 +69,7 @@ function createMaterials(tex: Record<string, THREE.Texture>, maxAniso: number) {
       ...extra,
     })
 
-  const lawn = pbr('lawn', { color: new THREE.Color(0.78, 0.98, 0.62), normalScale: new THREE.Vector2(0.8, 0.8) })
+  const lawn = pbr('lawn', { color: new THREE.Color(0.6, 0.76, 0.46), normalScale: new THREE.Vector2(0.8, 0.8) })
   antiTile(lawn, { stripes: true })
   const meadow = pbr('meadow', { color: new THREE.Color(0.95, 1.05, 0.8) })
   antiTile(meadow, { clipParcel: true, macro: 0.03, fields: true })

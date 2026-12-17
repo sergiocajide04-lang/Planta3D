@@ -29,7 +29,7 @@ export const VIEWS: ViewDef[] = [
   { id: 'salon', label: 'Salón', group: 'interior', mode: 'walk', pos: [39.9, 7.55], target: [34.6, 1.2, 4.6] },
   { id: 'cocina', label: 'Cocina · comedor', group: 'interior', mode: 'walk', pos: [37.6, 6.4], target: [34.0, 1.0, 4.0] },
   { id: 'distribuidor', label: 'Vestíbulo y distribuidor', group: 'interior', mode: 'walk', pos: [41.9, 4.9], target: [49.0, 1.5, 5.6] },
-  { id: 'lavanderia', label: 'Lavandería · instalaciones', group: 'interior', mode: 'walk', pos: [42.45, 6.5], target: [40.9, 1.1, 7.4] },
+  { id: 'lavanderia', label: 'Lavandería · instalaciones', group: 'interior', mode: 'walk', pos: [41.85, 6.38], target: [41.2, 1.0, 7.9] },
   { id: 'dormitorio', label: 'Dormitorio 1 · principal', group: 'interior', mode: 'walk', pos: [49.75, 5.75], target: [51.3, 0.8, 8.2] },
   { id: 'vestidor', label: 'Vestidor', group: 'interior', mode: 'walk', pos: [50.62, 5.9], target: [50.62, 1.3, 3.4] },
   { id: 'dormitorio2', label: 'Dormitorio 2', group: 'interior', mode: 'walk', pos: [45.6, 6.75], target: [43.9, 0.8, 8.7] },

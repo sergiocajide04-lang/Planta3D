@@ -56,7 +56,8 @@ export function Lighting() {
     return () => ids.forEach((i) => window.clearTimeout(i))
   }, [gl, lighting, quality, showRoof, section, showCars])
   useEffect(() => {
-    scene.fog = new THREE.Fog(p.fog, lighting === 'noche' ? 120 : 220, lighting === 'noche' ? 700 : 1500)
+    // perspectiva atmosférica: la bruma da profundidad al paisaje lejano
+    scene.fog = new THREE.Fog(p.fog, lighting === 'noche' ? 90 : 110, lighting === 'noche' ? 650 : 1100)
     gl.shadowMap.type = THREE.PCFShadowMap
   }, [scene, p, gl, lighting])
   const size = quality === 'alta' ? 4096 : 2048
