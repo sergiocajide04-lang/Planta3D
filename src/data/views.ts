@@ -28,7 +28,7 @@ export const VIEWS: ViewDef[] = [
   { id: 'fachada-sur', label: 'Fachada sur', group: 'exterior', mode: 'orbit', pos: [42, 25], h: 4, target: [42.5, 1.8, 6.0] },
   { id: 'salon', label: 'Salón', group: 'interior', mode: 'walk', pos: [39.9, 7.55], target: [34.6, 1.2, 4.6] },
   { id: 'cocina', label: 'Cocina · comedor', group: 'interior', mode: 'walk', pos: [37.6, 6.4], target: [34.0, 1.0, 4.0] },
-  { id: 'distribuidor', label: 'Vestíbulo y distribuidor', group: 'interior', mode: 'walk', pos: [41.9, 4.9], target: [49.0, 1.5, 5.6] },
+  { id: 'distribuidor', label: 'Vestíbulo y distribuidor', group: 'interior', mode: 'walk', pos: [42.3, 5.6], target: [49.0, 1.4, 5.6] },
   { id: 'lavanderia', label: 'Lavandería · instalaciones', group: 'interior', mode: 'walk', pos: [42.05, 6.34], target: [40.6, 1.3, 7.5] },
   { id: 'dormitorio', label: 'Dormitorio 1 · principal', group: 'interior', mode: 'walk', pos: [49.75, 5.75], target: [51.3, 0.8, 8.2] },
   { id: 'vestidor', label: 'Vestidor', group: 'interior', mode: 'walk', pos: [50.62, 5.9], target: [50.62, 1.3, 3.4] },

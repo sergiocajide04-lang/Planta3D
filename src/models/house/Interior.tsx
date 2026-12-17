@@ -35,18 +35,31 @@ function buildDecor() {
     art.box(x0 + 0.04, y0 + 0.04, Math.min(z + dir * 0.03, z + dir * 0.031), x0 + w - 0.04, y0 + h - 0.04, Math.max(z + dir * 0.03, z + dir * 0.031), { color: c })
   }
   pic(5.05, 1.2, H.extWall, 1.3, 0.9, 1, new THREE.Color(1, 1, 1)) // salón, sobre el sofá
-  pic(15.25, 1.2, H.extWall, 1.1, 0.75, 1, new THREE.Color(0.9, 0.95, 1)) // dormitorio ppal, sobre el cabecero
   return { frame: frame.build(), art: art.build() }
+}
+
+/** Acabados de acento: lamas de roble tras el televisor y pared del cabecero en verde salvia */
+function buildAccents() {
+  const slats = new GeoBuilder(), sage = new GeoBuilder()
+  // panel de lamas verticales de roble (cara oeste del tabique del vestíbulo, x = 8,44)
+  for (let z = 0.42; z < 2.02; z += 0.065) slats.box(8.44 - 0.035, 0.12, z, 8.44 - 0.002, H.ceiling - 0.02, z + 0.04, { grain: 'y' })
+  slats.box(8.44 - 0.012, 0.12, 0.4, 8.44 - 0.002, H.ceiling - 0.02, 2.04)
+  // dormitorio principal: muro este interior (x = 19,12), detrás del cabecero
+  sage.box(H.length - H.extWall - 0.004, 0, 3.24, H.length - H.extWall - 0.001, H.ceiling, H.wingDepth - H.extWall - 0.02, { skip: ['px'] })
+  return { slats: slats.build(), sage: sage.build() }
 }
 
 export function Interior() {
   const m = useMats()
   const decor = useMemo(buildDecor, [])
+  const accents = useMemo(buildAccents, [])
   const artMat = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, map: paintingTexture() }), [])
   return (
     <group name="interior">
       <Furnishings items={FURNITURE} />
       <mesh geometry={decor.frame} material={m.oakFurniture} />
+      <mesh geometry={accents.slats} material={m.oakFurniture} castShadow receiveShadow name="lamas-roble-tv" />
+      <mesh geometry={accents.sage} material={m.paintSage} receiveShadow name="pared-cabecero" />
       <mesh geometry={decor.art} material={artMat} />
     </group>
   )

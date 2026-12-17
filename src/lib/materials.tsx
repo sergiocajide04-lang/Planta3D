@@ -80,8 +80,10 @@ function createMaterials(tex: Record<string, THREE.Texture>, maxAniso: number) {
   const cladding = pbr('facade', { color: new THREE.Color(2.15, 2.1, 2.0), vertexColors: true, roughness: 1, normalScale: new THREE.Vector2(0.9, 0.9) })
   // techo: entablado de pino barnizado color miel (casa de Casanova, Addomo)
   const ceilingWood = pbr('clt', { color: new THREE.Color(1.95, 1.72, 1.42), roughness: 0.7, normalScale: new THREE.Vector2(0.3, 0.3) })
-  // paredes interiores revestidas de madera de pino claro
-  const woodWall = pbr('clt', { color: new THREE.Color(2.3, 2.18, 1.98), roughness: 0.75, normalScale: new THREE.Vector2(0.25, 0.25) })
+  // paredes interiores: enlucido pintado en blanco cálido (textura muy suave, mate)
+  const woodWall = pbr('stucco', { color: new THREE.Color(1.0, 0.975, 0.93), roughness: 0.95, normalScale: new THREE.Vector2(0.12, 0.12) })
+  // pintura de acento (pared del cabecero del dormitorio principal)
+  const paintSage = pbr('stucco', { color: new THREE.Color(0.66, 0.71, 0.62), roughness: 0.95, normalScale: new THREE.Vector2(0.12, 0.12) })
   // madera exterior de las terrazas (pino tratado natural, tablas verticales)
   const woodWarm = pbr('clt', { color: new THREE.Color(1.8, 1.52, 1.18), vertexColors: true, roughness: 0.85, normalScale: new THREE.Vector2(0.5, 0.5) })
   // fachada: panel de hormigón pulido gris claro; zócalo de hormigón visto
@@ -92,7 +94,7 @@ function createMaterials(tex: Record<string, THREE.Texture>, maxAniso: number) {
   const granite = pbr('granite', { color: new THREE.Color(1.22, 1.52, 1.98), roughness: 1 })
 
   const mats = {
-    lawn, meadow, meadowFar, cladding, ceilingWood, deck, timber, woodWall, woodWarm, facadeConcrete, plinthConcrete,
+    lawn, meadow, meadowFar, cladding, ceilingWood, deck, timber, woodWall, paintSage, woodWarm, facadeConcrete, plinthConcrete,
     paving: pbr('paving', { color: new THREE.Color(0.95, 0.95, 0.97) }),
     pavingDark: pbr('paving', { color: new THREE.Color(0.45, 0.46, 0.48) }),
     asphalt: pbr('asphalt2', { color: new THREE.Color(0.95, 0.95, 0.95) }),

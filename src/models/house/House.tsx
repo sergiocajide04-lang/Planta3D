@@ -193,7 +193,7 @@ export function House() {
   const screenMat = m.woodWarm
   return (
     <group position={[HOUSE_ORIGIN[0], toY(HOUSE_FFL), HOUSE_ORIGIN[1]]} name="vivienda">
-      <mesh geometry={walls} material={m.woodWall} castShadow receiveShadow name="paredes-interiores-madera" />
+      <mesh geometry={walls} material={m.woodWall} castShadow receiveShadow name="paredes-interiores-enlucidas" />
       <mesh geometry={clad.membrane} material={m.membrane} castShadow receiveShadow />
       <mesh geometry={clad.panels} material={m.facadeConcrete} castShadow receiveShadow name="fachada-hormigon" />
       <mesh geometry={clad.slats} material={m.woodWarm} castShadow receiveShadow name="fachada-madera-terrazas" />
