@@ -38,4 +38,12 @@ Tipos: **Dato** (sale de un documento) · **Interpretación** (lectura razonada)
 | D32 | Navegación: ratón capturado (Esc lo suelta), aceleración suave, velocidad regulable (2,6 m/s por defecto), colisión por subpasos; en las correderas solo es transitable la hoja abierta | Requisitos de la fase 2 | Técnica |
 | D33 | Rendimiento y estabilidad: luces fijas (cambiar de ambiente solo cambia intensidades, sin recompilar shaders), sombras estáticas recalculadas solo cuando algo cambia, cielo de fondo en JPEG (no bloquea) e iluminación con HDR de 1k, precarga en segundo plano, resolución adaptativa y recuperación si se pierde el contexto gráfico | Tirones y bloqueos al cambiar de vista o de hora (fase 2b) | Técnica |
 | D34 | Se retira la lámpara de pie del centro del salón-cocina | Indicación del propietario | Dato (propietario) |
+| D35 | **Vivienda según el "Plano II modificado"**: 19,44 × 5,40 con ala de dormitorios de 1,50 m; vestíbulo, vestidor, lavandería-instalaciones, tres dormitorios (el principal sin armario, con vestidor). Muros y huecos medidos sobre el PDF vectorial (núcleo de hormigón en la cara interior + 0,20 de revestimiento) y contrastados con las cotas | Nuevo plano del arquitecto | Dato |
+| D36 | Casa desplazada a u 32,80–52,24 (plano de emplazamiento II): la explanada delantera pasa a unos 7 m | Plano II | Dato |
+| D37 | Aparcamiento **descubierto** (no la cubierta del plano II): explanada de adoquín con dos plazas | Indicación del propietario | Dato (propietario) |
+| D38 | Rocho del plano II (2,50 × 2,00) de madera, al fondo junto al lindero oeste (su posición en el plano coincide con la piscina) | Indicación del propietario | Propuesta aprobada |
+| D39 | Lavandería-instalaciones: lavadora y secadora, torre de aerotermia con ACS integrada, pared técnica (módulo hidráulico, colector de suelo radiante con bombas, vaso de expansión, tuberías) según la foto de referencia | Indicación del propietario | Propuesta |
+| D40 | Vestidor en U (colgar, baldas, cajonera, zapatero, espejo) y entrada sin puerta | Indicación del propietario | Propuesta |
+| D41 | Césped generado en la GPU alrededor del observador (≈300 hojas/m², alturas del terreno, máscara de césped) y prado silvestre fuera de la parcela; bruma atmosférica y gradación de color | Realismo del entorno | Técnica |
+| D42 | Mobiliario exportado con compresión Draco desde Blender y decodificador servido desde la web; compilación en GitHub Actions (rama de prueba) mientras Windows bloquea los módulos nativos locales | Entorno de trabajo | Técnica |
 

@@ -150,13 +150,14 @@ p.y *= hs;
 p.xz *= (0.85 + 0.4 * aRand.w);
 float wind = sin(uTime * 1.7 + base.x * 0.55 + base.y * 0.8) * 0.6 + sin(uTime * 3.4 + base.x * 2.3 + base.y * 1.7) * 0.25;
 p.x += wind * 0.018 * uv.y * uv.y * step(0.0001, hs);
-vec3 transformed = vec3(base.x, hm.r, base.y) + p;`)
-        .replace('#include <color_vertex>', `#include <color_vertex>
+vec3 transformed = vec3(base.x, hm.r, base.y) + p;
+// color por mata (vColor ya está asignado por <color_vertex>, que va antes)
 vColor.rgb *= (0.82 + 0.36 * aRand.w) * mix(vec3(1.0), vec3(1.9, 1.45, 0.75), step(0.955, aRand.z));
 vColor.rgb *= mix(vec3(1.0), vec3(1.25, 1.12, 0.8), hm.b);`)
+
       material.userData.shader = sh
     }
-    material.customProgramCacheKey = () => 'grass-gpu-v2'
+    material.customProgramCacheKey = () => 'grass-gpu-v3'
     const mesh = new THREE.Mesh(geo, material)
     mesh.frustumCulled = false
     mesh.receiveShadow = true

@@ -2,7 +2,7 @@
 
 Recreación tridimensional interactiva, en el navegador, de una finca de 657 m² en Sada (A Coruña) y de la vivienda modular que se va a construir en ella: fachada de paneles de hormigón y un interior cálido de madera.
 
-Se puede recorrer a pie desde la carretera: cruzar el portal, pasear por el jardín, la barbacoa y la piscina, rodear la casa, entrar y visitar cada estancia (salón-cocina, distribuidor, dos baños y tres dormitorios). También hay vista orbital, vista aérea, planta 3D en sección y luz de mañana, mediodía, atardecer y noche.
+Se puede recorrer a pie desde la carretera: cruzar el portal, pasear por el jardín, la barbacoa y la piscina, rodear la casa, entrar y visitar cada estancia (salón-cocina, vestíbulo, distribuidor, dos baños, vestidor, lavandería con las instalaciones y tres dormitorios). También hay vista orbital, vista aérea, planta 3D en sección y luz de mañana, mediodía, atardecer y noche.
 
 ![Vista general](docs/screenshots/17-orbita.jpg)
 
@@ -18,7 +18,7 @@ Se puede recorrer a pie desde la carretera: cruzar el portal, pasear por el jard
 | Categoría | Elementos | Fuente |
 |---|---|---|
 | **Real** | Forma y superficie de la parcela; relieve; seto de cipreses norte; murete y malla sur; muro del frente; carballo; vial; edificaciones vecinas | Catastro, levantamiento topográfico, fotografías y Street View |
-| **Proyecto** | Vivienda (17,52 × 5,40 m + ala de dormitorios) y su posición en la parcela, distribución con 3 dormitorios, huecos, terrazas, aparcamientos, materiales | Anteproyecto Addomo (nov. 2026) y memoria de calidades |
+| **Proyecto** | Vivienda (19,44 × 5,40 m + ala de dormitorios) y su posición en la parcela, distribución con 3 dormitorios, vestidor y lavandería, huecos, terraza cubierta, rocho, materiales | Anteproyecto Addomo, «Plano II modificado» (dic. 2026), y memoria de calidades |
 | **Propuesta** | Piscina 8 × 4 m más allá del carballo, zona de barbacoa, adoquín gris, portal corredero, caseto de madera transversal al fondo, césped nuevo, mobiliario y decoración | Decisiones del propietario y de este modelo |
 
 Las alturas de la vivienda son **supuestos** (no hay sección todavía). Todas las medidas y decisiones están en [docs/](docs/).
@@ -32,7 +32,7 @@ Las alturas de la vivienda son **supuestos** (no hay sección todavía). Todas l
 | **Aérea** | Vista cenital de toda la finca |
 | **Planta 3D** | Quita la cubierta y corta los muros a media altura para ver todas las estancias |
 | **Plano** | Clic en el plano de la esquina inferior izquierda para ir caminando a ese punto |
-| **Vistas** | Entrada, aparcamiento, fachadas, jardín, barbacoa, pérgola, piscina, salón, cocina y los tres dormitorios · luz de mañana, mediodía, atardecer y noche · mostrar u ocultar cubierta, entorno, coches y luces |
+| **Vistas** | Entrada, aparcamiento, fachadas, jardín, barbacoa, pérgola, piscina, salón, cocina, vestíbulo, lavandería, vestidor y los tres dormitorios · luz de mañana, mediodía, atardecer y noche · mostrar u ocultar cubierta, entorno, coches y luces |
 
 ## Instalación y uso
 
