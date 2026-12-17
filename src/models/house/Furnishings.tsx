@@ -6,6 +6,8 @@ import { useMats, type Mats } from '../../lib/materials'
 
 const base = import.meta.env.BASE_URL
 const URLS = { furniture: `${base}models/furniture.glb`, props: `${base}models/props.glb` }
+/** Decodificador Draco servido desde la propia web (sin CDN): el mobiliario se exporta comprimido desde Blender */
+const DRACO = `${base}draco/`
 
 /** Material de la biblioteca de Blender (por nombre) → material PBR de la web */
 function materialMap(m: Mats): Record<string, THREE.Material> {
@@ -22,7 +24,7 @@ function materialMap(m: Mats): Record<string, THREE.Material> {
 /** Plantilla de cada modelo, con materiales sustituidos y sombras activadas */
 function useTemplates() {
   const m = useMats()
-  const furn = useGLTF(URLS.furniture, false, true)
+  const furn = useGLTF(URLS.furniture, DRACO, true)
   const props = useGLTF(URLS.props, false, true)
   return useMemo(() => {
     const map = materialMap(m)
@@ -74,5 +76,5 @@ export function Furnishings({ items, floor, visible = true }: { items: Placement
   )
 }
 
-useGLTF.preload(URLS.furniture, false, true)
+useGLTF.preload(URLS.furniture, DRACO, true)
 useGLTF.preload(URLS.props, false, true)

@@ -71,39 +71,48 @@ export const FURNITURE: Placement[] = [
   { model: 'sofa_l', x: 4.44 + Pt + MODELS.sofa_l.w / 2, z: wallZ('sofa_l', T + 0.02, 1, 0), solid: true },
   { model: 'coffee_table', x: 6.15, z: 2.2, solid: true },
   { model: 'armchair', x: 5.0, z: 4.45, rot: N + 0.55, solid: true },
-  { model: 'plant_ficus', x: 7.62, z: 4.72, solid: true },
-  { model: 'basket', x: 7.3, z: 4.86 },
-  // armario de entrada e instalaciones (aerotermia, ACS 200 l) contra el tabique este del estar
+  { model: 'plant_ficus', x: 7.5, z: 4.72, solid: true },
+  
+  // armario de entrada contra el tabique del vestíbulo
   { model: 'closet_163', x: wallX('closet_163', 8.44, -1, W), z: T + 0.815 + 0.02, rot: W, solid: true },
-  { model: 'closet_116', x: wallX('closet_116', 8.44, -1, W), z: 4.5, rot: W, solid: true },
-  /* ---- Distribuidor: armarios poco profundos contra los baños ---- */
-  { model: 'storage_182', x: 9.47, z: wallZ('storage_182', 2.07 + Pt, 1, 0), solid: true },
-  { model: 'storage_182', x: 12.39, z: wallZ('storage_182', 2.07 + Pt, 1, 0), solid: true },
-  /* ---- Baño 1 (ducha 175 × 80 + inodoro + lavabo) ---- */
-  { model: 'shower', x: wallX('shower', 8.56, 1, E), z: T + 0.875, rot: E },
-  { model: 'wc', x: 9.95, z: wallZ('wc', 2.07, -1, N), rot: N, solid: true },
-  { model: 'vanity', x: 10.8, z: wallZ('vanity', T, 1, 0), solid: true },
-  { model: 'towel_rail', x: 11.33, z: 1.2, rot: W },
-  /* ---- Baño 2 (bañera 160 × 80 + bidé + inodoro + lavabo) ---- */
-  { model: 'bathtub', x: wallX('bathtub', 11.48, 1, E), z: T + 0.8, rot: E, solid: true },
-  { model: 'wc', x: 12.72, z: wallZ('wc', 2.07, -1, N), rot: N, solid: true },
-  { model: 'bidet', x: 13.2, z: wallZ('bidet', 2.07, -1, N), rot: N, solid: true },
-  { model: 'vanity', x: 13.85, z: wallZ('vanity', T, 1, 0), solid: true },
-  /* ---- Dormitorio 2 (2,80 × 3,00): armario contra el distribuidor, cama con cabecero al oeste ---- */
-  { model: 'wardrobe_180', x: 8.56 + 0.92, z: wallZ('wardrobe_180', 3.91, 1, 0), solid: true },
-  { model: 'bed_135', x: wallX('bed_135', 8.56, 1, E), z: 5.72, rot: E, solid: true },
-  { model: 'nightstand', x: wallX('nightstand', 8.56, 1, E), z: 6.66, rot: E, solid: true },
-  /* ---- Dormitorio 3 (2,80 × 3,00): simétrico, cabecero al este ---- */
-  { model: 'wardrobe_180', x: 14.28 - 0.92, z: wallZ('wardrobe_180', 3.91, 1, 0), solid: true },
-  { model: 'bed_135', x: wallX('bed_135', 14.28, -1, W), z: 5.72, rot: W, solid: true },
-  { model: 'nightstand', x: wallX('nightstand', 14.28, -1, W), z: 6.66, rot: W, solid: true },
-  { model: 'desk', x: 12.1, z: wallZ('desk', H.wingDepth - T, -1, N), rot: N, solid: true },
-  /* ---- Dormitorio principal (2,80 × 4,76): cama contra el muro norte, armario en el sur ---- */
-  { model: 'rug_bed', x: 15.8, z: 2.55 },
-  { model: 'bed_160', x: 15.8, z: wallZ('bed_160', T, 1, 0), solid: true },
-  { model: 'nightstand', x: 14.4 + 0.26, z: wallZ('nightstand', T, 1, 0), solid: true },
-  { model: 'nightstand', x: 17.2 - 0.26, z: wallZ('nightstand', T, 1, 0), solid: true },
-  { model: 'wardrobe_280', x: 15.8, z: wallZ('wardrobe_280', H.depth - T, -1, N), rot: N, solid: true },
+  /* ---- Vestíbulo de acceso: armario poco profundo contra el tabique de los baños ---- */
+  { model: 'storage_182', x: wallX('storage_182', 10.16, -1, W), z: T + 0.93, rot: W, solid: true },
+  /* ---- Baño 1 (3,00 × 1,66): ducha 160 × 80 contra el muro oeste, inodoro y lavabo ---- */
+  { model: 'shower', x: wallX('shower', 10.28, 1, E), z: T + 0.83, rot: E },
+  { model: 'wc', x: 11.6, z: wallZ('wc', 1.98, -1, N), rot: N, solid: true },
+  { model: 'vanity', x: 12.62, z: wallZ('vanity', T, 1, 0), solid: true },
+  { model: 'towel_rail', x: 13.25, z: 1.0, rot: W },
+  /* ---- Baño 2 (3,00 × 1,66): bañera 160 × 80, inodoro, bidé y lavabo ---- */
+  { model: 'bathtub', x: wallX('bathtub', 13.4, 1, E), z: T + 0.8, rot: E, solid: true },
+  { model: 'wc', x: 14.55, z: wallZ('wc', 1.98, -1, N), rot: N, solid: true },
+  { model: 'bidet', x: 15.05, z: wallZ('bidet', 1.98, -1, N), rot: N, solid: true },
+  { model: 'vanity', x: 15.78, z: wallZ('vanity', T, 1, 0), solid: true },
+  /* ---- Vestidor (2,60 × 1,66): mueble en U, entrada sin puerta ---- */
+  { model: 'walkin_closet', x: 17.82, z: (T + 1.98) / 2, solid: false },
+  /* ---- Lavandería e instalaciones (2,20 × 1,86) ---- */
+  // pared técnica (módulo hidráulico, colector de suelo radiante, bombas, vaso de expansión) en el muro oeste
+  { model: 'install_wall', x: wallX('install_wall', 7.96, 1, E), z: 3.95, rot: E, solid: true },
+  // torre de aerotermia con depósito de ACS en la esquina suroeste
+  { model: 'heat_pump_tower', x: wallX('heat_pump_tower', 7.96, 1, E), z: H.depth - T - 0.32, rot: E, solid: true },
+  // secadora y lavadora contra el muro este
+  { model: 'dryer', x: wallX('dryer', 10.16, -1, W), z: 3.62, rot: W, solid: true },
+  { model: 'washer', x: wallX('washer', 10.16, -1, W), z: 4.25, rot: W, solid: true },
+  { model: 'basket', x: 9.7, z: 4.85 },
+  /* ---- Dormitorio 2 (3,00 × 3,36): armario en el muro norte, cabecero al sur ---- */
+  { model: 'wardrobe_180', x: 10.28 + 0.92, z: wallZ('wardrobe_180', 3.22, 1, 0), solid: true },
+  { model: 'bed_135', x: 11.1, z: wallZ('bed_135', H.wingDepth - T, -1, N), rot: N, solid: true },
+  { model: 'nightstand', x: 12.1, z: wallZ('nightstand', H.wingDepth - T, -1, N), rot: N, solid: true },
+  /* ---- Dormitorio 3 (3,00 × 3,36): simétrico; mesa de estudio bajo la ventana ---- */
+  { model: 'wardrobe_180', x: 16.4 - 0.92, z: wallZ('wardrobe_180', 3.22, 1, 0), solid: true },
+  { model: 'bed_135', x: 15.3, z: wallZ('bed_135', H.wingDepth - T, -1, N), rot: N, solid: true },
+  { model: 'nightstand', x: 16.15, z: wallZ('nightstand', H.wingDepth - T, -1, N), rot: N, solid: true },
+  { model: 'desk', x: 13.97, z: wallZ('desk', H.wingDepth - T, -1, N), rot: N, solid: true },
+  /* ---- Dormitorio principal (2,60 × 4,48 + paso): cama con cabecero al este; sin armario (vestidor) ---- */
+  { model: 'rug_bed', x: 17.7, z: 5.05, rot: E },
+  { model: 'bed_160', x: wallX('bed_160', H.length - T, -1, W), z: 4.95, rot: W, solid: true },
+  { model: 'nightstand', x: wallX('nightstand', H.length - T, -1, W), z: 3.82, rot: W, solid: true },
+  { model: 'nightstand', x: wallX('nightstand', H.length - T, -1, W), z: 6.08, rot: W, solid: true },
+  { model: 'plant_monstera', x: 16.9, z: 6.2, solid: true },
   /* ---- Terraza cubierta: mesa exterior para 4 ---- */
   { model: 'outdoor_table', x: -1.25, z: 2.7, rot: E, solid: true },
   { model: 'outdoor_chair', x: -2.05, z: 2.2, rot: E, solid: true },
@@ -112,9 +121,8 @@ export const FURNITURE: Placement[] = [
   { model: 'outdoor_chair', x: -0.45, z: 3.2, rot: W, solid: true },
   { model: 'planter_cube', x: -2.15, z: 4.95, solid: true },
   { model: 'plant_monstera', x: -2.15, z: 4.95, y: 0.45 },
-  /* ---- Terraza descubierta (3,92 × 1,83) ---- */
-  { model: 'lounger', x: 6.0, z: 6.32, rot: W, solid: true },
-  { model: 'planter_long', x: 4.32 + 0.65, z: 7.0, solid: true },
+  /* ---- Rellano de salida al jardín ---- */
+  { model: 'planter_long', x: 4.94 - 0.65, z: H.depth + 0.25, solid: true },
 ]
 
 /* =================== JARDÍN (coordenadas de la parcela) =================== */

@@ -1,0 +1,32 @@
+# Compila las ramas de trabajo (no publica): deja la web compilada como artefacto descargable
+# para revisarla antes de pasarla a main.
+name: Compilar rama de prueba
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit -p tsconfig.json
+      # modo desarrollo: incluye los ganchos de prueba (tools/*.mjs)
+      - run: npx vite build --mode development
+        env:
+          NODE_ENV: development
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: dist
+          retention-days: 7

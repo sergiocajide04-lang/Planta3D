@@ -47,7 +47,7 @@ export const HOUSE_GRADE = 44.55
 export const HOUSE_FFL = 45.0 // forjado sanitario visto 0,45 m (supuesto, proporción de las casas Addomo)
 
 /** Origen de la vivienda: esquina NO exterior del cuerpo principal (u, v) */
-export const HOUSE_ORIGIN: V2 = [37.8, 3.0]
+export const HOUSE_ORIGIN: V2 = [32.8, 3.0] // plano II: cuerpo de 19,44 m de u 32,80 a 52,24
 
 /** Zonas explanadas: el terreno se lleva suavemente a la cota indicada */
 export interface Platform {
@@ -55,10 +55,10 @@ export interface Platform {
   level: number; falloff: number
 }
 export const PLATFORMS: Platform[] = [
-  { u0: 34.4, u1: 59.4, v0: 0.6, v1: 11.8, level: HOUSE_GRADE, falloff: 3.0 }, // vivienda + zona delantera
-  { u0: 27.4, u1: 34.2, v0: 1.6, v1: 9.0, level: 44.2, falloff: 2.4 }, // patio de la barbacoa
+  { u0: 29.6, u1: 59.4, v0: 0.6, v1: 11.0, level: HOUSE_GRADE, falloff: 3.0 }, // vivienda + explanada delantera
+  { u0: 23.4, u1: 30.0, v0: 1.6, v1: 9.0, level: 44.05, falloff: 2.0 }, // patio de la barbacoa
   { u0: 6.6, u1: 17.8, v0: 0.9, v1: 7.9, level: 43.45, falloff: 2.2 }, // piscina
-  { u0: 0.5, u1: 4.2, v0: 1.2, v1: 7.1, level: 43.15, falloff: 1.4 }, // caseto
+  { u0: 0.5, u1: 3.9, v0: 1.4, v1: 5.4, level: 43.15, falloff: 1.4 }, // rocho
 ]
 
 /* ---------------- Jardín ---------------- */
@@ -71,34 +71,33 @@ export const POOL = { u0: 8.4, u1: 16.4, v0: 2.0, v1: 6.0, depth: 1.45, waterDro
 export const POOL_DECK = { u0: 7.2, u1: 17.4, v0: 1.25, v1: 7.7, height: 0.16 }
 
 /** Patio de la barbacoa (losas de granito) entre la terraza cubierta y el carballo */
-export const BBQ_PATIO = { u0: 27.6, u1: 34.0, v0: 1.6, v1: 8.6, height: 0.06 }
+export const BBQ_PATIO = { u0: 23.6, u1: 29.6, v0: 1.6, v1: 8.6, height: 0.06 }
 
 /**
- * Caseto de jardín de madera (no de hormigón). Indicación del propietario: girado 90° respecto al
- * anexo del plano, al fondo de la parcela y transversal a ella. 2,50 × 5,00 m, paralelo al lindero oeste.
- * u0..u1 / v0..v1 en el sistema del propio caseto (antes de girar `rot` alrededor de su centro).
+ * Rocho (plano II: "rocho exterior novo", 2,50 × 2,00 m útiles, muros de 0,20 m, puerta de 0,90 m).
+ * Por indicación del propietario: de madera, al fondo de la parcela junto al lindero oeste (la posición del
+ * plano coincide con la piscina) y transversal a la parcela. Exterior 2,40 (u) × 2,90 (v).
+ * u0..u1 / v0..v1 en el sistema del propio rocho (antes de girar `rot` alrededor de su centro).
  */
-export const SHED = { u0: 0.95, u1: 3.45, v0: 1.6, v1: 6.6, hFront: 2.55, hBack: 2.25, rot: -Math.atan2(0.58, 7.93) }
+export const SHED = { u0: 0.95, u1: 3.35, v0: 1.9, v1: 4.8, hFront: 2.55, hBack: 2.3, door: 0.9, rot: -Math.atan2(0.58, 7.93) }
 
 /** Pavimento de adoquín gris (acceso rodado + aparcamientos + camino a la puerta) */
 export const PAVING_RECTS = [
-  { u0: 49.0, u1: 59.5, v0: 0.78, v1: 3.0 }, // franja norte: acceso rodado y aparcamiento 1
-  { u0: 55.3, u1: 59.5, v0: 0.78, v1: 9.7 }, // explanada delantera: aparcamiento 2 y maniobra
-  { u0: 43.6, u1: 49.1, v0: 0.95, v1: 3.0 }, // camino hasta el acceso (puerta norte)
-  { u0: 52.4, u1: 55.4, v0: 8.38, v1: 9.7 }, // remate junto al dormitorio principal
+  { u0: 52.2, u1: 59.5, v0: 0.78, v1: 9.9 }, // explanada delantera descubierta: aparcamiento y maniobra
+  { u0: 40.9, u1: 52.3, v0: 0.85, v1: 3.0 }, // franja norte hasta la puerta de entrada
 ]
 
-/** Plazas de aparcamiento (posición del plano) para marcar con llagas y comprobar con coches */
+/** Plazas de aparcamiento delante de la vivienda (descubiertas; coches de comprobación) */
 export const PARKING_SPOTS = [
-  { u0: 50.4, u1: 55.2, v0: 0.85, v1: 2.85, car: { u: 52.8, v: 1.86, rot: Math.PI / 2 } },
-  { u0: 56.3, u1: 58.9, v0: 4.3, v1: 9.2, car: { u: 57.55, v: 6.75, rot: Math.PI } },
+  { u0: 52.9, u1: 57.9, v0: 3.3, v1: 5.8, car: { u: 55.3, v: 4.55, rot: Math.PI / 2 } },
+  { u0: 52.9, u1: 57.9, v0: 6.0, v1: 8.5, car: { u: 55.3, v: 7.25, rot: Math.PI / 2 } },
 ]
 
 /** Losas pasaderas (camino de jardín): patio de la barbacoa → piscina → caseto */
 export const STEPPING_STONES: V2[] = (() => {
   const pts: V2[] = []
-  for (let u = 26.9; u >= 18.0; u -= 0.78) pts.push([u, 3.5 + Math.sin(u * 0.4) * 0.3])
-  for (let u = 6.5; u >= 4.0; u -= 0.78) pts.push([u, 4.1])
+  for (let u = 23.0; u >= 18.0; u -= 0.78) pts.push([u, 3.5 + Math.sin(u * 0.4) * 0.3])
+  for (let u = 6.5; u >= 4.0; u -= 0.78) pts.push([u, 3.35])
   return pts
 })()
 

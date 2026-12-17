@@ -22,12 +22,12 @@ check('Portal: se entra en la parcela desde el vial', a.u > 60 && c.u < 59.0, { 
 // 2. Desde el acceso norte, caminar hasta la puerta y entrar en la vivienda
 await view('fachada-norte'); a = await pos()
 await hold('KeyW', 4000); c = await pos()
-check('Puerta: se entra en la vivienda', c.v > 3.45 && c.u > 37.8 && c.u < 55.3, { antes: a, despues: c })
+check('Puerta: se entra en la vivienda', c.v > 3.45 && c.u > 32.8 && c.u < 52.24, { antes: a, despues: c })
 
 // 3. Colisión: desde el dormitorio principal, avanzar hacia el muro norte (cama y muro) no permite salir
 await view('dormitorio'); a = await pos()
 await hold('KeyW', 3500); c = await pos()
-check('Colisión con muebles y muros (dormitorio principal)', c.v > 3.32 + 0.15 && c.u < 55.3 - 0.3, { antes: a, despues: c })
+check('Colisión con muebles y muros (dormitorio principal)', c.v > 3.32 + 0.15 && c.v < 9.58 && c.u < 52.24 - 0.3, { antes: a, despues: c })
 
 // 3b. Entrar desde la terraza descubierta por la hoja abierta de la corredera del salón
 await view('test-corredera'); a = await pos()
@@ -35,9 +35,9 @@ await hold('KeyW', 2500); c = await pos()
 check('Corredera: se entra al salón desde la terraza', c.v < 8.1 && c.v > 3.5, { antes: a, despues: c })
 
 // 3c. Los tres dormitorios son accesibles (vista a pie dentro de cada uno)
-for (const [id, u0, u1, v0, v1] of [['dormitorio', 52.2, 55.0, 3.3, 8.1], ['dormitorio2', 46.36, 49.16, 6.9, 9.9], ['dormitorio3', 49.28, 52.08, 6.9, 9.9]]) {
+for (const [id, u0, u1, v0, v1] of [['dormitorio', 49.32, 51.92, 5.1, 9.58], ['dormitorio2', 43.08, 46.08, 6.22, 9.58], ['dormitorio3', 46.2, 49.2, 6.22, 9.58], ['vestidor', 49.32, 51.92, 3.32, 6.0], ['lavanderia', 40.76, 42.96, 6.22, 8.08]]) {
   await view(id); c = await pos()
-  check(`Dormitorio accesible: ${id}`, c.mode === 'walk' && c.u > u0 && c.u < u1 && c.v > v0 && c.v < v1, c)
+  check(`Estancia accesible: ${id}`, c.mode === 'walk' && c.u > u0 && c.u < u1 && c.v > v0 && c.v < v1, c)
 }
 
 // 4. Modos de cámara

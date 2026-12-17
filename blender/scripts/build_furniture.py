@@ -37,6 +37,15 @@ PALETTE = {
     "mattress": ((0.95, 0.95, 0.93), 0.9, 0), "concrete": ((0.7, 0.7, 0.68), 0.9, 0),
     "soil": ((0.15, 0.11, 0.08), 1.0, 0), "rug": ((0.8, 0.77, 0.7), 1.0, 0),
     "charcoal": ((0.04, 0.04, 0.04), 0.9, 0),
+    # instalaciones y vestidor (materiales propios, la web los conserva)
+    "pipe_green": ((0.18, 0.55, 0.2), 0.45, 0), "pipe_black": ((0.03, 0.03, 0.03), 0.8, 0),
+    "red_paint": ((0.72, 0.06, 0.05), 0.35, 0), "brass": ((0.78, 0.6, 0.3), 0.3, 1),
+    "pex_red": ((0.75, 0.12, 0.1), 0.5, 0), "pex_blue": ((0.1, 0.25, 0.7), 0.5, 0),
+    "pump_grey": ((0.22, 0.24, 0.26), 0.5, 0.3),
+    "cloth_navy": ((0.06, 0.09, 0.2), 0.95, 0), "cloth_white": ((0.88, 0.88, 0.86), 0.95, 0),
+    "cloth_beige": ((0.62, 0.52, 0.4), 0.95, 0), "cloth_grey": ((0.35, 0.36, 0.37), 0.95, 0),
+    "cloth_black": ((0.03, 0.03, 0.03), 0.95, 0), "cloth_olive": ((0.27, 0.3, 0.18), 0.95, 0),
+    "leather_brown": ((0.25, 0.13, 0.06), 0.55, 0), "led": ((1.0, 0.9, 0.75), 0.5, 0),
 }
 MATS = {}
 
@@ -547,7 +556,7 @@ def vanity(W=0.8):
     finish("vanity")
 
 
-def shower(L=1.75, W=0.8):
+def shower(L=1.6, W=0.8):
     """Plato de ducha a ras de suelo + mampara fija + rociador (pared en +Y del lado largo)."""
     box("white_matte", -L / 2, -W / 2, 0, L / 2, W / 2, 0.03, bevel=0.004)
     box("charcoal", -0.35, -0.03, 0.03, 0.35, 0.03, 0.032)
@@ -728,10 +737,239 @@ def car():
 
 
 # =====================================================================
+
+# =====================================================================
+#  VESTIDOR (plano II: 2,60 × 1,66 m, entrada sin puerta en el lado sur)
+# =====================================================================
+CLOTHES = ["cloth_navy", "cloth_white", "cloth_beige", "cloth_grey", "cloth_black", "cloth_olive"]
+
+
+def garments(x0, x1, y, z_rail, lengths=(0.75, 1.05), step=0.055):
+    """Prendas colgadas de una barra: perchas y prendas con caída ligeramente girada."""
+    o = cyl("steel", 0, 0, -0.0, 1, 0.011, n=10)
+    xform(o, ry=math.radians(90))
+    o.data.transform(Matrix.Scale(x1 - x0, 4, Vector((1, 0, 0))))
+    o.data.transform(Matrix.Translation(((x0 + x1) / 2 - (x1 - x0) / 2, y, z_rail)))
+    x = x0 + 0.04
+    while x < x1 - 0.04:
+        L = random.uniform(*lengths)
+        th = random.uniform(0.018, 0.04)
+        g = box(random.choice(CLOTHES), x - th / 2, y - 0.21, z_rail - 0.04 - L, x + th / 2, y + 0.21, z_rail - 0.05, bevel=0.008, segs=2)
+        xform(g, rz=random.uniform(-0.12, 0.12), pivot=(x, y, z_rail))
+        box("black_metal", x - 0.004, y - 0.2, z_rail - 0.06, x + 0.004, y + 0.2, z_rail - 0.045)
+        x += step + th
+
+
+def folded(x0, x1, y0, y1, z, n=3):
+    w = (x1 - x0) / n
+    for i in range(n):
+        zz = z
+        for k in range(random.randint(3, 6)):
+            h = random.uniform(0.035, 0.05)
+            box(random.choice(CLOTHES), x0 + i * w + 0.02, y0, zz, x0 + (i + 1) * w - 0.02, y1, zz + h, bevel=0.01, segs=2)
+            zz += h
+
+
+def walkin_closet():
+    """Vestidor en U: frente norte de 2,60 (colgar, baldas con ropa doblada, cajonera) y laterales de 0,45
+    (zapatero y camisero). Origen en el centro de la estancia (fondo hacia +Y = muro norte)."""
+    W, D, Hh = 2.60, 1.66, 2.45
+    xl, xr, yb, yf = -W / 2, W / 2, D / 2, -D / 2
+    dn = 0.58  # fondo del frente norte
+    # --- frente norte: carcasa de roble, 3 módulos
+    box("oak", xl, yb - dn, Hh - 0.03, xr, yb, Hh, bevel=0.003)  # techo
+    box("oak", xl, yb - dn, 0, xr, yb, 0.06)  # zócalo
+    for x in (xl, xl + 0.86, xl + 1.74, xr - 0.019):
+        box("oak", x, yb - dn, 0, x + 0.019, yb, Hh, bevel=0.002)
+    box("white_matte", xl, yb - 0.01, 0, xr, yb, Hh)  # trasera
+    # módulo 1 (izquierda): colgar prendas largas + balda alta con cajas
+    m1 = (xl + 0.02, xl + 0.86)
+    box("oak", m1[0], yb - dn, 2.02, m1[1], yb, 2.04)
+    garments(m1[0] + 0.01, m1[1] - 0.01, yb - dn / 2, 1.95, (0.9, 1.25))
+    for i in range(2):
+        box("linen_grey", m1[0] + 0.05 + i * 0.4, yb - dn + 0.08, 2.04, m1[0] + 0.4 + i * 0.4, yb - 0.06, 2.3, bevel=0.01)
+    # módulo 2 (centro): cajonera blanca + baldas con ropa doblada
+    m2 = (xl + 0.88, xl + 1.74)
+    for k in range(4):
+        z = 0.08 + k * 0.19
+        box("white_matte", m2[0] + 0.003, yb - dn - 0.005, z, m2[1] - 0.003, yb - dn + 0.015, z + 0.18, bevel=0.002)
+        box("black_metal", (m2[0] + m2[1]) / 2 - 0.08, yb - dn - 0.012, z + 0.14, (m2[0] + m2[1]) / 2 + 0.08, yb - dn - 0.004, z + 0.15)
+    box("oak", m2[0], yb - dn, 0.08, m2[1], yb - 0.01, 0.84)
+    for z in (0.86, 1.22, 1.58, 1.94):
+        box("oak", m2[0], yb - dn + 0.02, z, m2[1], yb, z + 0.02)
+        folded(m2[0] + 0.02, m2[1] - 0.02, yb - dn + 0.1, yb - 0.1, z + 0.02)
+    box("led", m2[0] + 0.02, yb - dn + 0.04, 2.28, m2[1] - 0.02, yb - dn + 0.06, 2.29)
+    # módulo 3 (derecha): doble barra de camisas y pantalones
+    m3 = (xl + 1.76, xr - 0.02)
+    box("oak", m3[0], yb - dn, 1.12, m3[1], yb, 1.14)
+    garments(m3[0] + 0.01, m3[1] - 0.01, yb - dn / 2, 2.1, (0.6, 0.8), 0.045)
+    garments(m3[0] + 0.01, m3[1] - 0.01, yb - dn / 2, 1.05, (0.5, 0.65), 0.05)
+    # --- lateral oeste: zapatero (baldas inclinadas) + baldas altas
+    ds = 0.45
+    y0, y1 = yf, yb - dn
+    box("oak", xl, y0, 0, xl + ds, y0 + 0.019, Hh, bevel=0.002)
+    box("white_matte", xl, y0, 0, xl + 0.01, y1, Hh)
+    for k in range(5):
+        z = 0.1 + k * 0.2
+        o = box("oak", xl + 0.01, y0 + 0.02, z, xl + ds, y1, z + 0.018)
+        xform(o, ry=math.radians(-12), pivot=(xl, 0, z))
+        yy = y0 + 0.06
+        while yy < y1 - 0.12:
+            c = random.choice(["leather_brown", "cloth_black", "cloth_white", "cloth_navy"])
+            for dy in (0, 0.1):
+                sh = box(c, xl + 0.12, yy + dy, z + 0.03, xl + 0.4, yy + dy + 0.085, z + 0.11, bevel=0.025, segs=3)
+                xform(sh, ry=math.radians(-12), pivot=(xl, 0, z))
+            yy += 0.24
+    for z in (1.3, 1.65, 2.0):
+        box("oak", xl + 0.01, y0 + 0.02, z, xl + ds, y1, z + 0.02)
+        folded(xl + 0.04, xl + ds - 0.04, y0 + 0.08, y1 - 0.08, z + 0.02, n=2)
+    box("oak", xl, y0, Hh - 0.03, xl + ds, y1, Hh)
+    # --- lateral este: barra corta + cajonera baja con encimera
+    box("oak", xr - ds, y0, 0, xr, y0 + 0.019, Hh, bevel=0.002)
+    box("white_matte", xr - 0.01, y0, 0, xr, y1, Hh)
+    for k in range(3):
+        z = 0.08 + k * 0.25
+        box("white_matte", xr - ds + 0.005, y0 + 0.02, z, xr - ds + 0.025, y1 - 0.01, z + 0.24, bevel=0.002)
+    box("oak", xr - ds, y0, 0.84, xr, y1, 0.87, bevel=0.003)
+    o = box("ceramic", 0, 0, 0, 0.0, 0.0, 0.0)  # (marcador vacío, se elimina al unir)
+    PARTS.remove(o); bpy.data.objects.remove(o, do_unlink=True)
+    gy = (y0 + y1) / 2
+    # barra paralela al lateral (prendas mirando al centro)
+    for i, yy in enumerate([y0 + 0.08 + j * 0.06 for j in range(int((y1 - y0 - 0.16) / 0.06))]):
+        L = random.uniform(0.55, 0.85)
+        th = random.uniform(0.018, 0.035)
+        g = box(random.choice(CLOTHES), xr - ds / 2 - 0.2, yy - th / 2, 1.95 - L, xr - ds / 2 + 0.2, yy + th / 2, 1.94, bevel=0.008, segs=2)
+    o = cyl("steel", 0, 0, 0, 1, 0.011, n=10)
+    xform(o, rx=math.radians(90))
+    o.data.transform(Matrix.Scale(y1 - y0, 4, Vector((0, 1, 0))))
+    o.data.transform(Matrix.Translation((xr - ds / 2, y1, 2.0)))
+    box("oak", xr - ds, y0, Hh - 0.03, xr, y1, Hh)
+    # espejo de cuerpo entero en el testero del lateral oeste y puf central
+    box("mirror", xl + ds - 0.005, y0 + 0.03, 0.15, xl + ds + 0.005, y0 + 0.4, 1.95, bevel=0.002)
+    o = cyl("fabric_accent", 0.0, -0.25, 0, 0.42, 0.22, n=32, bevel=0.03)
+    finish("walkin_closet")
+
+
+# =====================================================================
+#  LAVANDERÍA E INSTALACIONES (aerotermia + ACS + suelo radiante)
+# =====================================================================
+def front_loader(name, dryer=False):
+    """Lavadora / secadora de carga frontal 60 × 60 × 85 (frente hacia −Y)."""
+    W, D, Hh = 0.598, 0.6, 0.85
+    box("white_gloss", -W / 2, -D / 2, 0.02, W / 2, D / 2, Hh, bevel=0.012, segs=3)
+    box("charcoal", -W / 2 + 0.02, -D / 2 + 0.02, 0, W / 2 - 0.02, D / 2 - 0.02, 0.02)
+    # panel de mandos
+    box("white_gloss", -W / 2 + 0.01, -D / 2 - 0.006, Hh - 0.13, W / 2 - 0.01, -D / 2 + 0.01, Hh - 0.02, bevel=0.004)
+    box("black_glass", -0.05, -D / 2 - 0.009, Hh - 0.1, 0.12, -D / 2, Hh - 0.05, bevel=0.002)
+    o = cyl("steel", 0, 0, 0, 0.025, 0.028, n=24, bevel=0.004)
+    xform(o, rx=math.radians(90))
+    o.data.transform(Matrix.Translation((0.2, -D / 2, Hh - 0.075)))
+    if not dryer:
+        box("white_gloss", -W / 2 + 0.03, -D / 2 - 0.008, Hh - 0.12, -0.1, -D / 2, Hh - 0.03, bevel=0.003)  # cajetín de detergente
+    else:
+        box("white_gloss", -W / 2 + 0.03, -D / 2 - 0.008, Hh - 0.12, -0.1, -D / 2, Hh - 0.03, bevel=0.003)  # depósito de condensación
+    # puerta: aro cromado + cristal
+    zc = 0.42
+    o = cyl("steel", 0, 0, 0, 0.05, 0.215, n=40, bevel=0.012)
+    xform(o, rx=math.radians(90))
+    o.data.transform(Matrix.Translation((0, -D / 2 + 0.005, zc)))
+    o = cyl("black_glass" if dryer else "glass", 0, 0, 0, 0.055, 0.165, n=40)
+    xform(o, rx=math.radians(90))
+    o.data.transform(Matrix.Translation((0, -D / 2 + 0.0, zc)))
+    if not dryer:
+        o = cyl("charcoal", 0, 0, 0, 0.01, 0.15, n=32)
+        xform(o, rx=math.radians(90))
+        o.data.transform(Matrix.Translation((0, -D / 2 + 0.06, zc)))
+    box("pump_grey", -W / 2 + 0.04, -D / 2 - 0.004, 0.05, -W / 2 + 0.16, -D / 2, 0.13, bevel=0.003)  # tapa del filtro
+    finish(name)
+
+
+def heat_pump_tower():
+    """Torre interior de aerotermia con depósito de ACS integrado (tipo uniTOWER): 0,60 × 0,70 × 1,88."""
+    W, D, Hh = 0.6, 0.7, 1.88
+    box("white_gloss", -W / 2, -D / 2, 0.03, W / 2, D / 2, Hh, bevel=0.03, segs=4)
+    box("charcoal", -W / 2 + 0.04, -D / 2 + 0.04, 0, W / 2 - 0.04, D / 2 - 0.04, 0.03)
+    # banda superior gris con pantalla y mando
+    box("pump_grey", -W / 2 + 0.005, -D / 2 - 0.004, Hh - 0.42, W / 2 - 0.005, -D / 2 + 0.02, Hh - 0.02, bevel=0.01)
+    box("white_gloss", -0.2, -D / 2 - 0.01, Hh - 0.36, 0.2, -D / 2, Hh - 0.2, bevel=0.01)
+    box("black_glass", -0.14, -D / 2 - 0.016, Hh - 0.33, 0.03, -D / 2 - 0.008, Hh - 0.23, bevel=0.003)
+    o = cyl("steel", 0, 0, 0, 0.02, 0.03, n=24)
+    xform(o, rx=math.radians(90))
+    o.data.transform(Matrix.Translation((0.1, -D / 2 - 0.01, Hh - 0.28)))
+    # aro decorativo verde (indicador)
+    o = cyl("pipe_green", 0, 0, 0, 0.004, 0.04, 0.035, n=32)
+    xform(o, rx=math.radians(90))
+    o.data.transform(Matrix.Translation((0.2, -D / 2 - 0.002, 1.0)))
+    # tuberías de salida por arriba
+    for i, (x, m) in enumerate([(-0.18, "pipe_black"), (-0.08, "pipe_black"), (0.06, "pipe_green"), (0.16, "pipe_green")]):
+        cyl(m, x, D / 2 - 0.12, Hh - 0.02, 2.65, 0.022 if m == "pipe_green" else 0.035, n=14)
+    finish("heat_pump_tower")
+
+
+def install_wall():
+    """Pared técnica (según la foto de referencia): módulo hidráulico, colector de suelo radiante con grupo
+    de bombas, vaso de expansión, tuberías verdes (PPR) y negras aisladas, centralita. 1,20 × 0,35 m."""
+    W = 1.2
+    yb = 0.17  # muro en +Y
+    # módulo hidráulico (caja blanca)
+    box("white_gloss", 0.02, yb - 0.22, 1.25, 0.47, yb, 1.95, bevel=0.012, segs=3)
+    box("black_glass", 0.06, yb - 0.226, 1.68, 0.2, yb - 0.22, 1.76)
+    # centralita de control
+    box("white_gloss", -0.32, yb - 0.08, 1.35, -0.12, yb, 1.55, bevel=0.006)
+    box("black_glass", -0.29, yb - 0.084, 1.45, -0.15, yb - 0.08, 1.52)
+    for i in range(3):
+        cyl("pex_blue" if i == 1 else "led", -0.27 + i * 0.05, yb - 0.085, 1.39, 1.4, 0.006, n=8)
+    # colector de suelo radiante: barras de latón con salidas y circuitos
+    for z, m in ((0.82, "pex_red"), (1.0, "pex_blue")):
+        o = cyl("brass", 0, 0, 0, 1, 0.022, n=16)
+        xform(o, ry=math.radians(90))
+        o.data.transform(Matrix.Scale(0.62, 4, Vector((1, 0, 0))))
+        o.data.transform(Matrix.Translation((-0.6 + 0.02, yb - 0.1, z)))
+        for k in range(7):
+            x = -0.55 + k * 0.08
+            cyl("brass", x, yb - 0.1, z - 0.06, z, 0.012, n=10)
+            cyl(m, x + (0.02 if m == "pex_blue" else -0.02), yb - 0.1 + (0.02 if m == "pex_blue" else 0), 0.0, z - 0.06, 0.009, n=8)
+    # grupo de bombas de circulación (cuerpo gris, cabeza roja/negra)
+    for x in (-0.48, -0.28):
+        cyl("brass", x, yb - 0.1, 1.0, 1.3, 0.016, n=10)
+        o = cyl("pump_grey", 0, 0, 0, 0.11, 0.05, n=20, bevel=0.006)
+        xform(o, rx=math.radians(90))
+        o.data.transform(Matrix.Translation((x, yb - 0.04, 1.18)))
+        o = cyl("red_paint", 0, 0, 0, 0.03, 0.045, n=20)
+        xform(o, rx=math.radians(90))
+        o.data.transform(Matrix.Translation((x, yb - 0.15, 1.18)))
+        cyl("pipe_black", x, yb - 0.1, 1.3, 2.65, 0.035, n=14)
+    # vaso de expansión rojo
+    sphere("red_paint", 0.42, yb - 0.17, 0.95, 0.16, sz=1.3)
+    cyl("brass", 0.42, yb - 0.17, 1.15, 1.28, 0.012, n=10)
+    box("black_metal", 0.4, yb - 0.04, 0.85, 0.44, yb, 1.1)
+    # tuberías verdes (PPR) con codos
+    for x in (0.12, 0.22, 0.32):
+        cyl("pipe_green", x, yb - 0.05, 1.95, 2.65, 0.02, n=12)
+        cyl("pipe_green", x, yb - 0.05, 0.6, 1.25, 0.02, n=12)
+    o = cyl("pipe_green", 0, 0, 0, 1, 0.02, n=12)
+    xform(o, ry=math.radians(90))
+    o.data.transform(Matrix.Scale(0.6, 4, Vector((1, 0, 0))))
+    o.data.transform(Matrix.Translation((-0.1, yb - 0.05, 0.6)))
+    for x in (0.12, 0.22, 0.32):
+        sphere("pipe_green", x, yb - 0.05, 0.6, 0.026)
+        sphere("pipe_green", x, yb - 0.05, 2.0, 0.026)
+    # válvulas de corte con maneta roja
+    for x, z in ((0.12, 1.1), (0.22, 1.1), (-0.48, 1.45), (-0.28, 1.45)):
+        box("red_paint", x - 0.045, yb - 0.1, z - 0.01, x + 0.045, yb - 0.08, z + 0.01, bevel=0.004)
+    # manómetro
+    o = cyl("white_gloss", 0, 0, 0, 0.02, 0.035, n=20)
+    xform(o, rx=math.radians(90))
+    o.data.transform(Matrix.Translation((0.3, yb - 0.25, 1.55)))
+    # canaleta eléctrica
+    box("white_matte", -0.6, yb - 0.04, 2.3, W / 2, yb, 2.36)
+    finish("install_wall")
+
 builders = [
     sofa_l, coffee_table, sideboard, floor_lamp, pendant, dining_table, dining_chair, stool,
     kitchen_run, peninsula, nightstand, desk, wc, bidet, vanity, shower, bathtub, towel_rail,
     lounger, parasol, outdoor_table, outdoor_chair, bbq, car,
+    walkin_closet, heat_pump_tower, install_wall,
 ]
 for b in builders:
     b()
@@ -746,6 +984,8 @@ wardrobe("closet_116", 1.16, D=0.52, Hh=2.5, doors=2)
 wardrobe("storage_182", 1.82, D=0.36, Hh=2.5, doors=3)
 planter("planter_long", 1.2, 0.4, 0.45)
 planter("planter_cube", 0.5, 0.5, 0.5)
+front_loader("washer")
+front_loader("dryer", dryer=True)
 
 # extensión de material para el coche
 MATS.setdefault("car_paint", mat("car_paint"))
@@ -755,6 +995,9 @@ for ob in bpy.context.scene.objects:
 bpy.ops.export_scene.gltf(
     filepath=OUT, export_format="GLB", use_selection=False, export_apply=True, export_yup=True,
     export_texcoords=True, export_normals=True, export_materials="EXPORT", export_cameras=False, export_lights=False,
+    # compresión Draco en la propia exportación (el decodificador se sirve desde public/draco/, sin CDN)
+    export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=6,
+    export_draco_position_quantization=14, export_draco_normal_quantization=10, export_draco_texcoord_quantization=12,
 )
 if META:
     with open(META, "w", encoding="utf-8") as f:

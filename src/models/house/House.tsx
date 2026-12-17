@@ -34,8 +34,7 @@ function buildWalls() {
 /** Tramos de fachada revestidos de madera: paredes que dan a las terrazas (como en la casa de Casanova) */
 const WOOD_FACES: Record<string, [number, number][]> = {
   W: [[0, H.depth]], // fondo de la terraza cubierta
-  'ala-W': [[H.depth - H.extWall, H.wingDepth]], // lateral de la terraza descubierta
-  'S-oeste': [[TERRACES.uncovered[0], H.wingX0]], // fondo de la terraza descubierta
+  N: [[8.36, 10.2]], // recibidor del acceso descubierto
 }
 const PANEL = 2.6 // ancho de panel de hormigón (juntas verticales de 12 mm)
 
@@ -145,7 +144,7 @@ function buildBase() {
   floor.box(H.extWall - 0.01, -0.02, H.extWall - 0.01, H.length - H.extWall + 0.01, 0, H.depth - H.extWall + 0.01, { skip: ['ny'] })
   floor.box(H.wingX0 + H.extWall - 0.01, -0.02, H.depth - H.extWall, H.wingX1 - H.extWall + 0.01, 0, H.wingDepth - H.extWall + 0.01, { skip: ['ny'] })
   // umbrales de los huecos de paso exteriores
-  floor.box(6.84, -0.02, -0.01, 7.84, 0.0, H.extWall)
+  floor.box(TERRACES.entrance[0] + 0.2, -0.02, -0.01, TERRACES.entrance[2] - 0.64, 0.0, H.extWall)
   const lvl = TERRACES.level
   const slab = (r: Rect) => slabs.box(r[0], GRADE - 0.3, r[1], r[2], lvl, r[3])
   slab(TERRACES.covered); slab(TERRACES.uncovered); slab(TERRACES.entrance)
@@ -227,8 +226,9 @@ function RoomLights() {
   const lighting = useStore((s) => s.lighting)
   const k = !on ? 0 : lighting === 'noche' ? 2.4 : lighting === 'tarde' ? 1.7 : 1
   const e = lighting === 'noche' ? 1 : lighting === 'tarde' ? 0.5 : 0
-  const pts: [number, number, number][] = [ // x, z, intensidad base
-    [2.2, 3.8, 4], [6.0, 2.2, 4], [11.4, 3.0, 2], [9.95, 5.4, 2.6], [12.9, 5.4, 2.6], [15.8, 2.7, 3.2], [11.4, 1.2, 2],
+  // una luz por zona (x, z, intensidad base): salón-comedor, cocina, acceso, distribuidor, dormitorios 2 y 3, principal
+  const pts: [number, number, number][] = [
+    [2.2, 3.8, 4], [6.0, 2.2, 4], [9.36, 1.6, 2], [12.3, 2.6, 2.4], [11.78, 4.9, 2.6], [14.9, 4.9, 2.6], [17.8, 4.4, 3.2],
   ]
   return (
     <group name="iluminacion">
@@ -237,8 +237,8 @@ function RoomLights() {
       ))}
       {/* apliques de fachada: terraza cubierta, acceso norte y terraza descubierta */}
       <pointLight position={[-1.25, H.ceiling - 0.25, 2.7]} intensity={6 * e} distance={7} decay={2} color="#ffcf91" />
-      <pointLight position={[7.34, 2.2, -0.6]} intensity={4 * e} distance={6} decay={2} color="#ffcf91" />
-      <pointLight position={[6.3, 2.2, 6.0]} intensity={4 * e} distance={6} decay={2} color="#ffcf91" />
+      <pointLight position={[9.06, 2.2, -0.6]} intensity={4 * e} distance={6} decay={2} color="#ffcf91" />
+      <pointLight position={[6.44, 2.2, 5.9]} intensity={4 * e} distance={6} decay={2} color="#ffcf91" />
     </group>
   )
 }

@@ -94,10 +94,9 @@ function buildCurbs() {
         Math.max(ua, ub) + (u0 === u1 ? w : 0), y + 0.06, Math.max(va, vb) + (v0 === v1 ? w : 0))
     }
   }
-  run(43.6, 0.95, 43.6, 3.0) // camino: testero oeste
-  run(43.6, 0.95, 49.0, 0.95) // camino: borde junto al seto
-  run(52.4, 9.7, 58.4, 9.7) // explanada: borde sur hacia el jardín
-  run(52.4, 8.38, 52.4, 9.7)
+  run(40.9, 0.85, 40.9, 3.0) // camino: testero oeste
+  run(40.9, 0.85, 52.2, 0.85) // camino: borde junto al seto
+  run(52.2, 9.9, 57.4, 9.9) // explanada: borde sur hacia el jardín
   return b.build()
 }
 

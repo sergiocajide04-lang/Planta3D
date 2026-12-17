@@ -27,8 +27,8 @@ export function Shed() {
     const fy = y0 + 0.12
     // núcleo oscuro (cámara tras las lamas)
     dark.box(u0 + 0.03, fy, v0 + 0.03, u1 - 0.03, fy + hBack - 0.05, v1 - 0.03)
-    const door = { a: (u0 + u1) / 2 - 0.85, b: (u0 + u1) / 2 + 0.85, h: 2.05 }
-    const win = { a: v0 + 0.6, b: v1 - 0.6, y0: 1.5, y1: 1.95 }
+    const door = { a: (u0 + u1) / 2 - SHED.door / 2, b: (u0 + u1) / 2 + SHED.door / 2, h: 2.05 }
+    const win = { a: v0 + 0.5, b: v1 - 0.5, y0: 1.5, y1: 1.95 }
     const slat = (x0: number, z0: number, x1: number, z1: number, ya: number, yb: number) => {
       const t = 0.82 + r() * 0.22
       slats.box(x0, ya, z0, x1, yb, z1, { color: new THREE.Color(t * 0.95, t * 0.92, t * 0.88), uvOffset: [r() * 4, r() * 4] })

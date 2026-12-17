@@ -102,6 +102,9 @@ function leafOpen(leaves: GeoBuilder, handles: GeoBuilder, w: WallDef, hp: numbe
   }
 }
 
+/** Hueco de la puerta de entrada (muro norte), leído de los datos del plano */
+const ENT = WALLS.find((w) => w.id === 'N')!.openings!.find((o) => o.kind === 'entrance')!
+
 /** Puerta de entrada: hoja revestida de lamas de pino; se abre al acercarse */
 function EntranceDoor() {
   const m = useMats()
@@ -122,14 +125,14 @@ function EntranceDoor() {
   const ffl = toY(HOUSE_FFL)
   useFrame(({ camera }, dt) => {
     if (!ref.current) return
-    const lx = camera.position.x - HOUSE_ORIGIN[0] - 7.34, lz = camera.position.z - HOUSE_ORIGIN[1] - 0.1
+    const lx = camera.position.x - HOUSE_ORIGIN[0] - (ENT.a + ENT.b) / 2, lz = camera.position.z - HOUSE_ORIGIN[1] - 0.1
     const near = Math.hypot(lx, lz) < 2.6 && camera.position.y - ffl < 3 && useStore.getState().mode === 'walk'
     const target = near ? -1.5 : 0
     ref.current.rotation.y = THREE.MathUtils.damp(ref.current.rotation.y, target, 4, dt)
   })
   const clad = useMemo(() => { const c = m.cladding.clone(); return c }, [m])
   return (
-    <group ref={ref} position={[6.85, 0, 0.13]} name="puerta-entrada">
+    <group ref={ref} position={[ENT.a + 0.01, 0, 0.13]} name="puerta-entrada">
       <mesh geometry={geo.outer} material={clad} castShadow receiveShadow />
       <mesh geometry={geo.inner} material={m.whiteLacquer} castShadow receiveShadow />
       <mesh geometry={geo.steel} material={m.steel} />
@@ -142,7 +145,7 @@ function ExteriorLights() {
   const lighting = useStore((s) => s.lighting)
   const lamp = useMemo(() => {
     const b = new GeoBuilder(), e = new GeoBuilder()
-    for (const x of [6.45, 8.2]) { b.box(x - 0.05, 1.95, -0.1, x + 0.05, 2.25, 0.0); e.box(x - 0.035, 1.94, -0.085, x + 0.035, 1.95, -0.015) }
+    for (const x of [ENT.a - 0.4, ENT.b + 0.35]) { b.box(x - 0.05, 1.95, -0.1, x + 0.05, 2.25, 0.0); e.box(x - 0.035, 1.94, -0.085, x + 0.035, 1.95, -0.015) }
     for (const z of [1.6, 3.8]) e.box(-1.3, H.ceiling - 0.012, z - 0.06, -1.18, H.ceiling - 0.002, z + 0.06)
     return { body: b.build(), emit: e.build() }
   }, [])

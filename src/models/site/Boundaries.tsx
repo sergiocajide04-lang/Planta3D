@@ -101,10 +101,12 @@ function buildFrontWall() {
     cap.box(u - 0.18, y + FRONT_WALL_HEIGHT + 0.15, v - 0.18, u + 0.18, y + FRONT_WALL_HEIGHT + 0.2, v + 0.18)
   }
   // hornacina de contadores y buzón (cara exterior)
-  const [un] = frontPoint(1.6)
-  const yn = groundY(un + 0.6, 1.6)
-  dark.box(un + 0.12, yn + 0.45, 1.05, un + 0.135, yn + 1.25, 2.05)
-  dark.box(un + 0.12, yn + 1.0, 2.35, un + 0.2, yn + 1.3, 2.75)
+  // (en el tramo sur del muro, fuera del hueco del portal)
+  const vn = GATE.v1 + 1.1
+  const [un] = frontPoint(vn)
+  const yn = groundY(un + 0.6, vn)
+  dark.box(un + 0.12, yn + 0.45, vn, un + 0.135, yn + 1.25, vn + 1.0)
+  dark.box(un + 0.12, yn + 1.0, vn + 1.3, un + 0.2, yn + 1.3, vn + 1.7)
   return { wall: w.build(), cap: cap.build(), dark: dark.build() }
 }
 

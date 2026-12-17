@@ -8,7 +8,7 @@
 //
 // Blender se busca en la variable BLENDER, en el PATH y en las rutas de instalación habituales.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readdirSync, mkdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, mkdirSync, readFileSync, statSync, copyFileSync } from 'node:fs'
 import { join, basename, resolve } from 'node:path'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -61,7 +61,7 @@ function exportScenes() {
   }
 }
 
-function optimize() {
+async function optimize() {
   const files = list(RAW, '.glb')
   if (!files.length) return console.log('No hay GLB en blender/out/.')
   mkdirSync(OUT, { recursive: true })
@@ -69,11 +69,28 @@ function optimize() {
   for (const f of files) {
     const src = join(RAW, f)
     const dst = join(OUT, f)
+    // sin cambios desde la última optimización: se conserva
+    if (existsSync(dst) && statSync(dst).mtimeMs > statSync(src).mtimeMs) { console.log(`${f}: sin cambios`); continue }
+    // ¿lleva texturas? (la compresión WebP necesita "sharp", que no existe para todas las plataformas)
+    const buf = readFileSync(src), jsonLen = buf.readUInt32LE(12)
+    const hasImages = (JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8')).images ?? []).length > 0
+    const json = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'))
+    if (!hasImages && (json.extensionsUsed ?? []).includes('KHR_draco_mesh_compression')) {
+      // ya comprimido con Draco en Blender y sin texturas: se publica tal cual
+      copyFileSync(src, dst)
+      console.log(`${f}: Draco desde Blender · ${mb(dst)}`)
+      continue
+    }
+    const tex = ['--texture-compress', 'webp', '--texture-size', '1024']
     // meshopt: el decodificador va incluido en three (sin CDN, funciona en GitHub Pages).
-    execFileSync(process.execPath, [cli, 'optimize', src, dst,
-      '--compress', 'meshopt', '--texture-compress', 'webp', '--texture-size', '1024', '--simplify', 'false',
+    try { execFileSync(process.execPath, [cli, 'optimize', src, dst,
+      '--compress', 'meshopt', ...tex, '--simplify', 'false',
       // conservar piezas y materiales con nombre (la web los sustituye por nombre)
-      '--join', 'false', '--palette', 'false', '--instance', 'false', '--flatten', 'false'], { stdio: 'inherit' })
+      '--join', 'false', '--palette', 'false', '--instance', 'false', '--flatten', 'false'], { stdio: ['ignore', 'ignore', 'pipe'] }) } catch {
+      // la compresión de texturas necesita el módulo nativo "sharp" (bloqueado en algunos equipos): se conserva la versión anterior
+      console.warn(`${f}: no se pudo optimizar en este equipo; se conserva public/models/${f}`)
+      continue
+    }
     console.log(`${f}: ${mb(src)} → ${mb(dst)}`)
   }
 }
@@ -97,7 +114,7 @@ async function validate() {
 
 const cmd = process.argv[2] ?? 'all'
 if (cmd === 'export' || cmd === 'all') exportScenes()
-if (cmd === 'optimize' || cmd === 'all') optimize()
+if (cmd === 'optimize' || cmd === 'all') await optimize()
 if (cmd === 'validate' || cmd === 'all') await validate()
 if (cmd === 'which') console.log(findBlender() ?? 'Blender no encontrado')
 if (cmd === 'skies') {
