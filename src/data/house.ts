@@ -124,6 +124,11 @@ export const WALLS: WallDef[] = [
       { a: 13.48, b: 14.3, sill: 0, head: DOOR_HEAD, kind: 'door' }, // dormitorio 3
     ],
   },
+  // puerta del dormitorio principal al final del distribuidor (plano: fin de los 4,12 m del distribuidor)
+  {
+    id: 'ppal-puerta', axis: 'z', from: 2.1, to: 3.1, at: 14.4, thickness: P,
+    openings: [{ a: 2.19, b: 3.01, sill: 0, head: DOOR_HEAD, kind: 'door' }],
+  },
   { id: 'lav-W', axis: 'z', from: 3.22, to: H.depth - T, at: 7.84, thickness: P },
   { id: 'lav-E', axis: 'z', from: 3.22, to: H.depth - T, at: 10.16, thickness: P },
   { id: 'dorm-2-3', axis: 'z', from: 3.22, to: H.wingDepth - T, at: 13.28, thickness: P },

@@ -224,7 +224,7 @@ function RoomLights() {
   // (cambiar el número de luces obliga a recompilar todos los shaders y congela la página)
   const on = useStore((s) => s.interiorLights)
   const lighting = useStore((s) => s.lighting)
-  const k = !on ? 0 : lighting === 'noche' ? 2.4 : lighting === 'tarde' ? 1.7 : 1
+  const k = !on ? 0 : lighting === 'noche' ? 2.6 : lighting === 'tarde' ? 2.0 : 1.45
   const e = lighting === 'noche' ? 1 : lighting === 'tarde' ? 0.5 : 0
   // una luz por zona (x, z, intensidad base): salón-comedor, cocina, acceso, distribuidor, dormitorios 2 y 3, principal
   const pts: [number, number, number][] = [

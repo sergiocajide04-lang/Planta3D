@@ -965,11 +965,21 @@ def install_wall():
     box("white_matte", -0.6, yb - 0.04, 2.3, W / 2, yb, 2.36)
     finish("install_wall")
 
+
+def tv_wall():
+    """Televisor de 65" colgado (1,45 × 0,84 × 0,03; centro a 1,30 m). Origen en el suelo, pantalla hacia −Y."""
+    W, Hh, zc = 1.45, 0.835, 1.3
+    box("black_metal", -W / 2, -0.03, zc - Hh / 2, W / 2, 0.0, zc + Hh / 2, bevel=0.004)
+    box("black_glass", -W / 2 + 0.006, -0.0325, zc - Hh / 2 + 0.006, W / 2 - 0.006, -0.03, zc + Hh / 2 - 0.006)
+    box("black_metal", -0.2, 0.0, zc - 0.2, 0.2, 0.06, zc + 0.2)  # soporte de pared
+    box("black_metal", -0.06, -0.034, zc - Hh / 2 - 0.004, 0.06, -0.028, zc - Hh / 2 + 0.004)
+    finish("tv_wall")
+
 builders = [
     sofa_l, coffee_table, sideboard, floor_lamp, pendant, dining_table, dining_chair, stool,
     kitchen_run, peninsula, nightstand, desk, wc, bidet, vanity, shower, bathtub, towel_rail,
     lounger, parasol, outdoor_table, outdoor_chair, bbq, car,
-    walkin_closet, heat_pump_tower, install_wall,
+    walkin_closet, heat_pump_tower, install_wall, tv_wall,
 ]
 for b in builders:
     b()

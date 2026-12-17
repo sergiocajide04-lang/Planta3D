@@ -5,7 +5,7 @@ import { OrbitControls } from '@react-three/drei'
 import type { OrbitControls as OrbitImpl } from 'three-stdlib'
 import { SCENE_CENTER } from '../data/site'
 import { VIEWS, type ViewDef } from '../data/views'
-import { floorY, resolveCollisions } from '../lib/collision'
+import { floorY, isIndoors, resolveCollisions } from '../lib/collision'
 import { groundY } from '../lib/terrain'
 import { useStore, walkInput, type Mode } from '../state/store'
 
@@ -197,6 +197,11 @@ export function CameraRig() {
     } else if (orbit.current) {
       look.current.copy(orbit.current.target)
     }
+    // campo de visión: más amplio dentro de casa (gran angular de fotografía de interiores) para que
+    // pasillos y estancias pequeñas no resulten agobiantes; normal en exterior
+    const cam = camera as THREE.PerspectiveCamera
+    const wantFov = st.mode === 'walk' && isIndoors(camera.position.x, camera.position.z) ? 66 : 60
+    if (Math.abs(cam.fov - wantFov) > 0.05) { cam.fov = THREE.MathUtils.damp(cam.fov, wantFov, 4, dt); cam.updateProjectionMatrix() }
     // informe de posición para el plano (10 Hz)
     if (state.clock.elapsedTime - lastReport.current > 0.1) {
       lastReport.current = state.clock.elapsedTime

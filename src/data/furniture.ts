@@ -50,7 +50,6 @@ const wallZ = (model: string, zWall: number, side: 1 | -1, rot: number) => {
 }
 
 const T = H.extWall // 0,32
-const Pt = H.partition // 0,12
 
 /* =================== INTERIOR (coordenadas de la vivienda) =================== */
 export const FURNITURE: Placement[] = [
@@ -67,16 +66,16 @@ export const FURNITURE: Placement[] = [
   { model: 'pendant', x: 1.2, z: 2.35, y: H.ceiling },
   { model: 'pendant', x: 2.4, z: 2.35, y: H.ceiling },
   /* ---- Estar: sofá rinconera contra el muro norte, chaise junto al muro parcial ---- */
-  { model: 'rug_living', x: 6.05, z: 2.05 },
-  { model: 'sofa_l', x: 4.44 + Pt + MODELS.sofa_l.w / 2, z: wallZ('sofa_l', T + 0.02, 1, 0), solid: true },
-  { model: 'coffee_table', x: 6.15, z: 2.2, solid: true },
+  // sofá de espaldas al muro parcial, mirando al este: mueble bajo y televisor en el tabique del vestíbulo
+  { model: 'rug_living', x: 6.45, z: 1.5, rot: E },
+  { model: 'sofa_l', x: wallX('sofa_l', 4.44, 1, E), z: 1.5, rot: E, solid: true },
+  { model: 'coffee_table', x: 6.2, z: 1.05, rot: E, solid: true },
   { model: 'armchair', x: 5.0, z: 4.45, rot: N + 0.55, solid: true },
   { model: 'plant_ficus', x: 7.5, z: 4.72, solid: true },
   
-  // armario de entrada contra el tabique del vestíbulo
-  { model: 'closet_163', x: wallX('closet_163', 8.44, -1, W), z: T + 0.815 + 0.02, rot: W, solid: true },
-  /* ---- Vestíbulo de acceso: armario poco profundo contra el tabique de los baños ---- */
-  { model: 'storage_182', x: wallX('storage_182', 10.16, -1, W), z: T + 0.93, rot: W, solid: true },
+  { model: 'sideboard', x: wallX('sideboard', 8.44, -1, W), z: 1.22, rot: W, solid: true },
+  { model: 'tv_wall', x: wallX('tv_wall', 8.44, -1, W), z: 1.22, rot: W },
+  /* ---- Vestíbulo de acceso: despejado (sin armario) para que el paso sea amplio ---- */
   /* ---- Baño 1 (3,00 × 1,66): ducha 160 × 80 contra el muro oeste, inodoro y lavabo ---- */
   { model: 'shower', x: wallX('shower', 10.28, 1, E), z: T + 0.83, rot: E },
   { model: 'wc', x: 11.6, z: wallZ('wc', 1.98, -1, N), rot: N, solid: true },

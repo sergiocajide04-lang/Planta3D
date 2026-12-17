@@ -79,9 +79,9 @@ function createMaterials(tex: Record<string, THREE.Texture>, maxAniso: number) {
   // fachada: tabla de pino tratado envejecida a gris plata (casas Addomo); variación por tabla con color de vértice
   const cladding = pbr('facade', { color: new THREE.Color(2.15, 2.1, 2.0), vertexColors: true, roughness: 1, normalScale: new THREE.Vector2(0.9, 0.9) })
   // techo: entablado de pino barnizado color miel (casa de Casanova, Addomo)
-  const ceilingWood = pbr('clt', { color: new THREE.Color(1.68, 1.45, 1.15), roughness: 0.7, normalScale: new THREE.Vector2(0.3, 0.3) })
+  const ceilingWood = pbr('clt', { color: new THREE.Color(1.95, 1.72, 1.42), roughness: 0.7, normalScale: new THREE.Vector2(0.3, 0.3) })
   // paredes interiores revestidas de madera de pino claro
-  const woodWall = pbr('clt', { color: new THREE.Color(1.92, 1.8, 1.6), roughness: 0.75, normalScale: new THREE.Vector2(0.25, 0.25) })
+  const woodWall = pbr('clt', { color: new THREE.Color(2.3, 2.18, 1.98), roughness: 0.75, normalScale: new THREE.Vector2(0.25, 0.25) })
   // madera exterior de las terrazas (pino tratado natural, tablas verticales)
   const woodWarm = pbr('clt', { color: new THREE.Color(1.8, 1.52, 1.18), vertexColors: true, roughness: 0.85, normalScale: new THREE.Vector2(0.5, 0.5) })
   // fachada: panel de hormigón pulido gris claro; zócalo de hormigón visto
